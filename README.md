@@ -1,38 +1,113 @@
 # Flowblock
-A calm, minimal time-block tracker. React + TypeScript + Supabase.
+## Do first, track later.
+**Version 1.0.0**
 
-## Features
-- Email/password account sign-up and sign-in with Supabase Auth.
-- Tasks grouped into Morning, Afternoon, Evening, and Anytime blocks.
-- To do / Doing / Done status and low / medium / high priority colors.
-- Add, edit, delete, reschedule to another date, and change time/block.
-- Drag task cards between time blocks.
-- Day navigation, task search, and completion progress.
-- Row-level security: users can only read/write their own tasks.
+A minimal time-block tracker to plan less, do more, and understand where your time goes.
 
-## Run locally
-1. Install Node.js 20 or later.
-2. Create a Supabase project at https://supabase.com.
-3. In Supabase SQL Editor, run the complete contents of `supabase.sql`.
-4. Copy `.env.example` to `.env.local` and fill in the Project URL and anon/public key from Supabase → Project Settings → API.
-5. In the project folder:
+## 1. Product
+
+### Why Flowblock?
+
+Not everyone plans their day in advance. Sometimes you just start working, switch between tasks, and realise at the end of the day that you aren't quite sure where your time went.
+
+Flowblock is built for both kinds of people: those who like planning their day and those who prefer tracking it as they go.
+
+You can add what you plan to do, record what you're currently doing, or simply log something you've already completed. Organise activities into time blocks, update their status as your day progresses, and get a clearer picture of how you spend your time.
+
+The goal isn't to create another complicated to-do list. It's to make everyday time tracking quick, flexible, and effortless.
+
+### Features
+
+- **Time Blocks:** Organise activities into morning, afternoon, and evening blocks.
+- **Quick Task Management:** Add, edit, delete, and reschedule activities.
+- **Flexible Status:** Track activities as To Do, Doing, or Done.
+- **Priority Levels:** Assign Low, Medium, or High priority with visual colour indicators.
+- **Drag and Drop:** Easily move activities between time blocks.
+- **Progress Tracking:** View daily completion progress.
+- **Persistent Storage:** Keep your activities saved across sessions.
+- **Personal Accounts:** Sign in using your email and password.
+- **Simple Interface:** Minimal, responsive design focused on quick interactions.
+
+## 2. Technology & Setup
+
+### Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| React + TypeScript | Frontend development |
+| Vite | Development and build tooling |
+| Tailwind CSS | Styling and responsive UI |
+| dnd-kit | Drag-and-drop interactions |
+| Supabase | Authentication and PostgreSQL database |
+| Vercel | Deployment and hosting |
+
+### Requirements
+
+- Node.js and npm
+- Git
+- A Supabase account
+- A GitHub account (for deployment)
+
+### Run Locally
+
+**1. Clone the repository**
+
+```bash
+git clone https://github.com/YOUR-USERNAME/flowblock.git
+cd flowblock
+```
+
+**2. Install dependencies**
 
 ```bash
 npm install
+```
+
+**3. Configure environment variables**
+
+Create a `.env.local` file in the project root:
+
+```env
+VITE_SUPABASE_URL=your_supabase_project_url
+VITE_SUPABASE_ANON_KEY=your_supabase_publishable_key
+```
+
+Get these values from your Supabase project settings.
+
+**4. Set up the database**
+
+- Create a Supabase project.
+- Open the SQL Editor.
+- Execute the SQL script provided in `supabase.sql`.
+
+**5. Start the development server**
+
+```bash
 npm run dev
 ```
 
-Open the local URL shown by Vite. Create an account using your email and password. If email confirmation is enabled in Supabase, confirm the email before signing in.
+**6. Create a production build**
 
-## Deploy to Vercel
-1. Push this folder to a GitHub repository.
-2. Import the repository in Vercel.
-3. Add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` as Vercel environment variables.
-4. Deploy. Build command: `npm run build`; output directory: `dist`.
-5. In Supabase → Authentication → URL Configuration, add your deployed Vercel URL to Site URL / Redirect URLs.
+```bash
+npm run build
+```
 
-## Notes
-- Without Supabase environment variables, the app opens in preview mode with sample tasks. Preview mode is not persistent and does not create accounts.
-- Auth uses email/password. The email's local part is displayed as the workspace username; a separate username/password login is not implemented.
-- Drag and drop moves a task between time blocks. Use Edit to change its date or exact time.
-- Supabase's anon key is intended for browser use. Never put a service-role key in the frontend.
+### Deployment
+
+The application can be deployed using Vercel.
+
+1. Push the project to GitHub.
+2. Import the repository into Vercel.
+3. Add the required Supabase environment variables.
+4. Deploy the application.
+
+### Security Notes
+
+- Never commit `.env.local` or private credentials.
+- Database access should be protected using Supabase Row Level Security (RLS).
+- Each authenticated user should only be able to access their own activities.
+
+---
+
+**Flowblock v1.0.0**  
+*Plan it, track it, or just do it. Know where your time goes.*
